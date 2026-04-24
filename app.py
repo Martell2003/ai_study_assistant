@@ -78,9 +78,7 @@ elif page == "📝 Summary":
     show_summary_page()
 
 elif page == "🃏 Flashcards":
-    st.title("🃏 Flashcards")
-    st.info("Coming soon in Phase 4!")
+    show_flashcards_page()
 
 elif page == "✅ Quiz":
-    st.title("✅ Quiz")
-    st.info("Coming soon in Phase 5!")
+    show_quiz_page()

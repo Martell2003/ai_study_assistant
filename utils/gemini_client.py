@@ -46,3 +46,72 @@ def generate_summary(text):
         return result, None
     except Exception as e:
         return None, str(e)
+    
+def generate_flashcards(text):
+    prompt = f"""
+    You are an expert study assistant. Generate flashcards from the following study material.
+    
+    Study Material:
+    {text[:4000]}
+    
+    Return ONLY a valid JSON object with exactly this structure:
+    {{
+        "flashcards": [
+            {{
+                "question": "A clear, specific question",
+                "answer": "A concise, accurate answer"
+            }}
+        ]
+    }}
+    
+    Generate between 8-12 flashcards covering the most important concepts.
+    Make questions specific and answers concise but complete.
+    Return only the JSON, no extra text.
+    """
+    try:
+        response = client.models.generate_content(
+            model="gemini-3.1-flash-lite-preview",
+            contents=prompt
+        )
+        text_response = response.text.strip()
+        text_response = text_response.replace("```json", "").replace("```", "").strip()
+        result = json.loads(text_response)
+        return result, None
+    except Exception as e:
+        return None, str(e)
+    
+def generate_quiz(text):
+    prompt = f"""
+    You are an expert study assistant. Generate a multiple choice quiz from the following study material.
+    
+    Study Material:
+    {text[:4000]}
+    
+    Return ONLY a valid JSON object with exactly this structure:
+    {{
+        "quiz": [
+            {{
+                "question": "A clear question",
+                "options": ["A) option1", "B) option2", "C) option3", "D) option4"],
+                "correct_answer": "A) option1",
+                "explanation": "Brief explanation of why this is correct"
+            }}
+        ]
+    }}
+    
+    Generate exactly 8 questions.
+    Make sure correct_answer exactly matches one of the options.
+    Cover different topics from the material.
+    Return only the JSON, no extra text.
+    """
+    try:
+        response = client.models.generate_content(
+            model="gemini-3.1-flash-lite-preview",
+            contents=prompt
+        )
+        text_response = response.text.strip()
+        text_response = text_response.replace("```json", "").replace("```", "").strip()
+        result = json.loads(text_response)
+        return result, None
+    except Exception as e:
+        return None, str(e)
