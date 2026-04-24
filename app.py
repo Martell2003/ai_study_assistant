@@ -14,19 +14,59 @@ st.set_page_config(
 with st.sidebar:
     st.title("🎓 AI Study Assistant")
     st.divider()
+
+    # Show material status
+    if "study_text" in st.session_state and st.session_state.study_text:
+        st.success("✅ Material loaded!")
+        word_count = len(st.session_state.study_text.split())
+        st.info(f"📄 {word_count} words ready")
+        if st.button("🗑️ Clear Material", use_container_width=True):
+            del st.session_state.study_text
+            if "summary" in st.session_state:
+                del st.session_state.summary
+            if "flashcards" in st.session_state:
+                del st.session_state.flashcards
+            if "quiz" in st.session_state:
+                del st.session_state.quiz
+            st.rerun()
+    else:
+        st.warning("⚠️ No material loaded")
+
+    st.divider()
     page = st.radio("Navigate", [
         "🏠 Home",
         "📝 Summary",
         "🃏 Flashcards",
         "✅ Quiz"
     ])
+    st.divider()
+    st.caption("Built with ❤️ using Streamlit & Gemini AI")
 
 # Home page
 if page == "🏠 Home":
+    # Hero section
     st.title("🎓 AI Study Assistant")
-    st.write("Upload your study material and let AI generate summaries, flashcards and quizzes!")
+    st.subheader("Turn your study material into powerful learning tools instantly!")
+    st.write("Upload a PDF or paste your notes — AI generates summaries, flashcards and quizzes in seconds.")
+
     st.divider()
 
+    # Feature highlights
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        st.markdown("### 📝 Summary")
+        st.write("Condenses lengthy notes into clear, structured key points")
+    with col2:
+        st.markdown("### 🃏 Flashcards")
+        st.write("Creates interactive question & answer cards for active recall")
+    with col3:
+        st.markdown("### ✅ Quiz")
+        st.write("Generates multiple choice questions to test your knowledge")
+
+    st.divider()
+
+    # Input section
+    st.subheader("📂 Load Your Study Material")
     input_method = st.radio(
         "How would you like to input your study material?",
         ["📄 Upload PDF", "✏️ Paste Text"],
@@ -64,19 +104,11 @@ if page == "🏠 Home":
     if study_text:
         st.session_state.study_text = study_text
         st.divider()
-        st.subheader("What would you like to generate?")
-        col1, col2, col3 = st.columns(3)
-        with col1:
-            st.info("📝 **Summary**\nCondensed key points from your material")
-        with col2:
-            st.info("🃏 **Flashcards**\nQuestion & answer cards for revision")
-        with col3:
-            st.info("✅ **Quiz**\nMultiple choice questions to test yourself")
-        st.success("👈 Select a tool from the sidebar to get started!")
+        st.success("✅ Material loaded! Select a tool from the sidebar to get started 👈")
 
 elif page == "📝 Summary":
     show_summary_page()
-
+    
 elif page == "🃏 Flashcards":
     show_flashcards_page()
 
